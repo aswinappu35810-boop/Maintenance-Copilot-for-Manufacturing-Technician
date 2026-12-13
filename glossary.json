@@ -1,0 +1,66 @@
+{
+  "_about": "Shop-floor words (left) and the words manuals use (right). The improved search adds the right side to a question when it finds the left side.",
+
+  "slowing down": "deceleration",
+  "slow down": "deceleration",
+  "stopping": "deceleration",
+  "braking": "deceleration brake",
+  "speeding up": "acceleration",
+  "ramping up": "acceleration",
+  "starting up": "acceleration start",
+
+  "overheating": "overtemperature temperature",
+  "overheated": "overtemperature temperature",
+  "too hot": "overtemperature temperature",
+  "running hot": "overtemperature temperature",
+
+  "keypad": "control panel LCP",
+  "hmi": "control panel LCP",
+  "display": "control panel",
+
+  "ground": "earth",
+  "earth": "ground",
+  "leaking": "earth fault insulation",
+
+  "jammed": "stall",
+  "stuck": "stall",
+  "not turning": "stall",
+  "locked rotor": "stall",
+
+  "running dry": "underload",
+  "no load": "underload",
+  "load is too low": "underload",
+  "broken belt": "underload",
+
+  "4-20 ma": "analog input AI",
+  "0-10 v": "analog input AI",
+  "speed signal": "analog input AI reference",
+  "speed reference": "analog input AI reference",
+
+  "voltage drops": "undervoltage",
+  "low voltage": "undervoltage",
+  "brownout": "undervoltage",
+  "power dip": "undervoltage",
+  "voltage too high": "overvoltage",
+  "high voltage": "overvoltage",
+  "voltage spike": "overvoltage",
+
+  "phase missing": "phase loss",
+  "missing phase": "phase loss",
+  "phases is missing": "phase loss",
+  "lost a phase": "phase loss",
+  "single phasing": "phase loss",
+  "incoming power": "input supply mains",
+
+  "motor wire": "motor phase cable",
+  "motor lead": "motor phase cable",
+  "disconnected": "missing loss",
+
+  "fan": "cooling fan",
+  "e-stop": "emergency stop",
+  "shorted": "short circuit",
+  "blown fuse": "fuses",
+  "trips": "fault",
+  "tripped": "fault",
+  "lights": "LED"
+}

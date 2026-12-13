@@ -1,0 +1,12 @@
+# API keys and personal settings
+.env
+.streamlit/secrets.toml
+.claude/
+
+# Manuals and any text taken from them
+data/
+*.pdf
+
+# Python
+.venv/
+__pycache__/

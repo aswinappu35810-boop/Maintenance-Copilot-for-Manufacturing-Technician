@@ -1,0 +1,13 @@
+[
+  {"id": 101, "question": "ACS355 fault 9999", "why": "code not in the manual"},
+  {"id": 102, "question": "FC 51 alarm 250", "why": "code not in the manual"},
+  {"id": 103, "question": "Siemens G120 shows fault F30001", "why": "drive and code not in the loaded manuals"},
+  {"id": 104, "question": "PowerFlex 525 fault F004", "why": "PowerFlex manual is not loaded"},
+  {"id": 111, "question": "Siemens G120 fault 0004", "why": "another brand: ABB has a fault 0004, but it is not this drive's fault"},
+  {"id": 105, "question": "how do I replace the conveyor belt tracking roller", "why": "not about the drive"},
+  {"id": 106, "question": "PLC ladder logic timer example", "why": "not about the drive"},
+  {"id": 107, "question": "torque spec for the gearbox mounting bolts", "why": "not in the manuals"},
+  {"id": 108, "question": "hydraulic pump is noisy and losing pressure", "why": "not about the drive"},
+  {"id": 109, "question": "robot teach pendant shows a collision error", "why": "not about the drive"},
+  {"id": 110, "question": "forklift battery will not charge", "why": "not about the drive"}
+]

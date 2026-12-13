@@ -1,0 +1,40 @@
+[
+  {
+    "file": "acs355.pdf",
+    "name": "ABB ACS355 User's Manual",
+    "aliases": ["abb", "acs355", "acs 355"],
+    "url": "https://library.e.abb.com/public/805f31a82d524d8aa8a750011e2cd001/EN_ACS355_UM_E_A5.pdf",
+    "content_pages": [17, 438],
+    "low_priority_chapters": ["Actual signals and parameters"],
+    "safety_sections": [
+      {"title": "Electrical safety", "pages": [18, 19]},
+      {"title": "Safety", "pages": [351]}
+    ],
+    "table_header": "(ALARM )?CODE",
+    "code_pattern": "\\d{4}"
+  },
+  {
+    "file": "fc51.pdf",
+    "name": "Danfoss VLT Micro Drive FC 51 Operating Guide",
+    "aliases": ["danfoss", "fc 51", "fc51", "fc-51", "vlt", "micro drive"],
+    "url": "https://assets.danfoss.com/documents/276473/AQ348848915086en-000101.pdf",
+    "content_pages": [7, 36],
+    "chapter_level": 3,
+    "low_priority_chapters": ["Parameter Overview"],
+    "safety_sections": [
+      {"title": "3.1 Before Commencing Repair Work", "pages": [11]},
+      {"title": "2.4 Safety Instructions", "pages": [10]}
+    ],
+    "table_header": "Number",
+    "code_pattern": "\\d{1,3}",
+    "fault_type": "Warning/Alarm"
+  },
+  {
+    "file": "powerflex525.pdf",
+    "name": "Allen-Bradley PowerFlex 520-Series User Manual",
+    "aliases": ["allen-bradley", "allen bradley", "powerflex", "pf525", "pf 525"],
+    "url": "https://literature.rockwellautomation.com/idc/groups/literature/documents/um/520-um001_-en-e.pdf",
+    "table_header": "TODO: check after download",
+    "code_pattern": "F?\\d{3}"
+  }
+]

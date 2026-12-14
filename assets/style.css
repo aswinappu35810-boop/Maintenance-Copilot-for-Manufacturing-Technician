@@ -1,0 +1,235 @@
+/* Maintenance Copilot: the look of every page.
+   Clean black and white: light grey page, white cards with a thin border,
+   rounded corners, very soft shadows, one strong black button.
+   utils/ui.py loads this file on every page. */
+
+:root {
+    --page: #F4F4F6;
+    --card: #FFFFFF;
+    --text: #0F0F14;
+    --muted: #6B6B76;
+    --border: #E7E7EC;
+    --black: #111111;
+    --radius: 14px;
+}
+
+/* Font: Inter if the computer has it, otherwise the system's own clean font
+   (no downloads, no outside services). */
+html, body, [class*="st-"], button, input, textarea {
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+/* ...but Streamlit's icons are drawn with an icon font: keep it. */
+[data-testid="stIconMaterial"] { font-family: "Material Symbols Rounded" !important; }
+
+.stApp { background: var(--page); }
+
+/* Keep wide pages readable */
+[data-testid="stMainBlockContainer"] { max-width: 1100px; padding-top: 3rem; }
+
+/* ---------- Buttons ---------- */
+button[kind^="primary"] {
+    background: var(--black) !important; color: #fff !important;
+    border: none !important; border-radius: 10px !important;
+    font-weight: 600 !important; padding: 0.6rem 1.3rem !important;
+    box-shadow: 0 6px 16px rgba(17, 17, 17, 0.18);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+button[kind^="primary"]:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(17, 17, 17, 0.24); }
+button[kind^="secondary"] {
+    background: var(--card) !important; border: 1px solid var(--border) !important;
+    border-radius: 10px !important; color: var(--text) !important;
+}
+button[kind^="secondary"]:hover { border-color: #C9C9D1 !important; }
+
+/* ---------- Cards made by st.container(border=True) and forms ---------- */
+[data-testid="stVerticalBlockBorderWrapper"], [data-testid="stForm"] {
+    background: var(--card); border-radius: var(--radius) !important;
+    box-shadow: 0 1px 2px rgba(16, 16, 24, 0.04);
+}
+
+/* ---------- Small parts used on several pages ---------- */
+.pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px;
+    background: var(--card); color: var(--muted); font-size: 0.8rem; font-weight: 500;
+}
+.pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--black); }
+
+.card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 22px; height: 100%;
+    box-shadow: 0 1px 2px rgba(16, 16, 24, 0.04);
+}
+.card h3 { font-size: 1.05rem; margin: 14px 0 6px; font-weight: 700; }
+.card p { color: var(--muted); font-size: 0.92rem; margin: 0; line-height: 1.5; }
+.card .icon {
+    width: 36px; height: 36px; border-radius: 10px; background: var(--black); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem;
+}
+
+/* ---------- Home: hero ---------- */
+.hero-title {
+    font-size: 3.2rem !important; line-height: 1.08 !important; font-weight: 800 !important;
+    letter-spacing: -0.03em; color: var(--text); margin: 14px 0 12px !important; padding: 0 !important;
+}
+.hero-sub { color: var(--muted); font-size: 1.1rem; line-height: 1.6; max-width: 34rem; }
+
+/* The drive image floats slowly up and down; its shadow on the "floor"
+   gets smaller when it rises, so it looks like it is really lifting. */
+.hero-visual { position: relative; display: flex; flex-direction: column; align-items: center; padding: 10px 0 0; }
+.hero-visual img {
+    width: min(360px, 80%); position: relative; z-index: 1;
+    animation: float 6s ease-in-out infinite;
+    filter: drop-shadow(0 18px 28px rgba(17, 17, 17, 0.16)) drop-shadow(0 0 40px rgba(255, 255, 255, 0.9));
+}
+.hero-visual .floor {
+    width: 55%; height: 18px; margin-top: 10px; border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(17, 17, 17, 0.22), transparent 70%);
+    animation: floor 6s ease-in-out infinite;
+}
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+@keyframes floor { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(0.8); opacity: 0.6; } }
+
+/* ---------- Home: stats strip ---------- */
+.stat { text-align: center; padding: 18px 10px; }
+.stat .value { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
+.stat .label { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+
+.section-title { font-size: 0.8rem; font-weight: 600; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.08em; margin: 2.5rem 0 0.8rem; }
+
+/* ---------- Fade in, one after another (feature cards) ---------- */
+.fade-in { opacity: 0; animation: fade-in 0.7s ease-out forwards; }
+.delay-1 { animation-delay: 0.15s; }
+.delay-2 { animation-delay: 0.3s; }
+.delay-3 { animation-delay: 0.45s; }
+@keyframes fade-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* ---------- About: cards that fade in when scrolled to ---------- */
+.about { display: flex; flex-direction: column; gap: 18px; margin-top: 1.5rem; }
+.about-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 26px 28px; box-shadow: 0 1px 2px rgba(16, 16, 24, 0.04);
+}
+.about-card h2 { font-size: 1.35rem; font-weight: 750; margin: 12px 0 10px; letter-spacing: -0.01em; }
+.about-card p, .about-card li { color: #3A3A44; line-height: 1.6; font-size: 0.97rem; }
+.about-card ul { margin: 0; padding-left: 1.2rem; }
+.about-card .note { color: var(--muted); font-size: 0.9rem; margin-top: 12px; }
+
+/* Hidden only when the script runs (class "animate"), so nothing is lost without it */
+.about.animate .reveal { opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out; }
+.about.animate .reveal.visible { opacity: 1; transform: none; }
+
+/* Step diagram: Extract -> Index -> Retrieve -> Answer */
+.flow { display: flex; align-items: stretch; gap: 10px; margin-top: 6px; }
+.flow-step { flex: 1; border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: #FAFAFB; }
+.flow-step h3 { font-size: 1rem; margin: 10px 0 6px; font-weight: 700; }
+.flow-step p { font-size: 0.86rem !important; color: var(--muted) !important; margin: 0; }
+.flow-num { width: 28px; height: 28px; border-radius: 8px; background: var(--black); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; }
+.flow-arrow { display: flex; align-items: center; color: #A0A0AA; font-size: 1.3rem; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; }
+.about-card table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.93rem; }
+.about-card th { text-align: left; color: var(--muted); font-weight: 600; font-size: 0.8rem;
+    text-transform: uppercase; letter-spacing: 0.05em; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+.about-card td { padding: 10px; border-bottom: 1px solid var(--border); }
+.about-card tr.best td { font-weight: 700; background: #F6F6F8; }
+.status { font-size: 0.78rem; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; }
+.status.ok { background: var(--black); color: #fff; border-color: var(--black); }
+
+/* Links */
+.links { display: flex; gap: 10px; margin-top: 10px; }
+.link-button { padding: 8px 16px; border-radius: 10px; background: var(--black); color: #fff !important;
+    text-decoration: none !important; font-weight: 600; font-size: 0.9rem; }
+.link-button:hover { opacity: 0.85; }
+
+/* ---------- Login ---------- */
+.login-title { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.02em; margin: 14px 0 4px; }
+[data-testid="stForm"] {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 22px 24px; box-shadow: 0 1px 2px rgba(16, 16, 24, 0.04);
+}
+[data-testid="stForm"] [data-testid="stHeading"] { display: none; }   /* the form's empty title */
+[data-testid="stFormSubmitButton"], [data-testid="stFormSubmitButton"] button { width: 100%; }
+[data-testid="stFormSubmitButton"] button {
+    background: var(--black) !important; color: #fff !important; border-color: var(--black) !important;
+    font-weight: 600; padding: 0.6rem 1rem;
+}
+[data-testid="stFormSubmitButton"] button:hover { background: #2A2A2E !important; }
+.or-line { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 0.85rem; margin: 18px 0 12px; }
+.or-line::before, .or-line::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+/* ---------- Dashboard ---------- */
+.page-title { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.02em; margin: 12px 0 4px; }
+.fault-title { font-size: 1.3rem; font-weight: 750; margin: 18px 0 6px; }
+.muted { color: var(--muted); }
+.small { font-size: 0.82rem; }
+
+/* Sidebar: user, section titles */
+.user-chip { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--black); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; }
+[data-testid="stSidebar"] .side-title { font-size: 0.72rem !important; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--muted); margin: 18px 0 2px; }
+[data-testid="stSidebar"] [class*="st-key-recent_"] button { justify-content: flex-start; text-align: left;
+    font-size: 0.85rem; padding: 6px 10px; }
+[data-testid="stSidebar"] [class*="st-key-recent_"] button > div { justify-content: flex-start; width: 100%; }
+[data-testid="stSidebar"] [class*="st-key-recent_"] button p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Cards made with st.container(border=True, key=...) */
+.st-key-search-card, .st-key-steps-card, .st-key-source-card, .st-key-notfound-card, .st-key-safety-card {
+    background: var(--card); border-radius: var(--radius) !important; padding: 8px 10px;
+    box-shadow: 0 1px 2px rgba(16, 16, 24, 0.04);
+}
+.st-key-search-card [data-testid="stFormSubmitButton"], .st-key-search-card [data-testid="stFormSubmitButton"] button { width: auto; }
+.st-key-search-card [data-testid="stForm"] { border: none; box-shadow: none; padding: 0; background: transparent; }
+.st-key-safety-card { background: #FFF8E6 !important; border: 1px solid #F2C94C !important; }
+.st-key-notfound-card { border: 1px solid #E5484D !important; }
+
+.card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.card-head h3 { font-size: 1.1rem; font-weight: 750; margin: 0; padding: 0; }
+.card-icon { width: 28px; height: 28px; border-radius: 8px; background: var(--black); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; }
+.st-key-safety-card .card-icon { background: #D92D20; }
+.st-key-notfound-card .card-icon { background: #E5484D; }
+.card-note { font-size: 0.75rem; font-weight: 700; color: #B42318; background: #FEE4E2;
+    padding: 3px 9px; border-radius: 999px; }
+.cite { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+.safety-list { margin: 0; padding-left: 1.3rem; }
+.safety-list li { margin-bottom: 10px; color: #3D2E00; line-height: 1.5; }
+
+.step-list { list-style: none; margin: 0; padding: 0; }
+.step-list li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); line-height: 1.5; }
+.step-list li:last-child { border-bottom: none; }
+.num { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--black); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; margin-top: 1px; }
+.warn-line { color: #B42318; font-size: 0.9rem; margin-top: 8px; }
+
+.source-list { list-style: none; margin: 0; padding: 0; }
+.source-list li { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+    padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+.source-list li:last-child { border-bottom: none; }
+.score { flex: none; font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    background: #F1F1F4; color: var(--text); white-space: nowrap; }
+
+/* ---------- Phones and small screens ---------- */
+@media (max-width: 640px) {
+    [data-testid="stMainBlockContainer"] { padding-top: 3.5rem; }
+    .hero-visual img { width: 55%; }
+    .hero-title { font-size: 2.1rem !important; }
+    .hero-sub { font-size: 1rem; }
+    .stat .value { font-size: 1.6rem; }
+    .about-card { padding: 20px; }
+    .flow { flex-direction: column; }
+    .flow-arrow { justify-content: center; transform: rotate(90deg); }
+}
+
+/* People who turn off animations in their system settings see everything still */
+@media (prefers-reduced-motion: reduce) {
+    .hero-visual img, .hero-visual .floor, .fade-in { animation: none; opacity: 1; }
+    .about.animate .reveal { opacity: 1; transform: none; transition: none; }
+}

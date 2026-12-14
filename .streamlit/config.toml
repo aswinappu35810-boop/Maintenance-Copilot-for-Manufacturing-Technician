@@ -1,0 +1,10 @@
+# The app's colors: clean black and white, like the design reference.
+[theme]
+base = "light"
+primaryColor = "#111111"            # main buttons, toggles, links
+backgroundColor = "#F4F4F6"         # light grey page
+secondaryBackgroundColor = "#FFFFFF"  # inputs and the sidebar
+textColor = "#0F0F14"               # near black
+borderColor = "#E7E7EC"             # thin card borders
+baseRadius = "12px"                 # rounded corners
+font = "sans serif"                 # the exact font is set in assets/style.css

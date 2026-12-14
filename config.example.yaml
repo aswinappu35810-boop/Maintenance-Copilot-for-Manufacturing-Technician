@@ -1,0 +1,10 @@
+# Login accounts for the app. Copy is made automatically by add_user.py:
+#     python add_user.py
+# The real file is config.yaml, which is in .gitignore (never on GitHub).
+# Passwords are stored ONLY as bcrypt hashes ($2b$...), never as plain text.
+# The cookie signing key is not here: it is in .streamlit/secrets.toml.
+credentials:
+  usernames: {}
+cookie:
+  name: maintenance_copilot_login
+  expiry_days: 7

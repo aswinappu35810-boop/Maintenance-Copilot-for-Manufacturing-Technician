@@ -8,3 +8,5 @@ anthropic==2.20.0             # Claude (optional LLM)
 python-dotenv==1.2.4          # read keys from .env
 streamlit==1.68.0             # web app
 pillow==13.0.0                # resize photos
+streamlit-authenticator==0.4.2  # login page (bcrypt password hashes)
+pyyaml==6.0.4                 # read config.yaml (login accounts)

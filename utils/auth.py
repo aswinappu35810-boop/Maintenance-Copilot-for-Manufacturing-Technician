@@ -23,6 +23,7 @@ import streamlit_authenticator as stauth
 import yaml
 
 from utils.accounts import read_cookie_key
+from utils.login_limit import guard
 
 CONFIG = Path(__file__).resolve().parent.parent / "config.yaml"
 
@@ -72,13 +73,21 @@ def build_authenticator():
     config = _config()
     if config is None:
         return None
-    return stauth.Authenticate(
+    authenticator = stauth.Authenticate(
         config["credentials"],
         config["cookie"]["name"],
         _cookie_key(),
         config["cookie"]["expiry_days"],
         auto_hash=False,   # config.yaml must hold hashes only; plain passwords will not work
     )
+    # Lock a username after too many wrong passwords (utils/login_limit.py).
+    # The library's own limit is forgotten on every page run, so it is not used.
+    model = authenticator.authentication_controller.authentication_model
+    model.check_credentials = guard(
+        model.check_credentials,
+        lambda minutes: st.session_state.update(locked_minutes=minutes),
+    )
+    return authenticator
 
 
 def current_user():

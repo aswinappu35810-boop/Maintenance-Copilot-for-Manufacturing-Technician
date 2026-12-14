@@ -35,6 +35,23 @@ If the manuals do not cover the question, the app says so and tells the technici
 supervisor. (The real manual text is left out of this README on purpose: see
 [Manuals](#manuals-and-copyright).)
 
+## The website
+
+The app is a small multi-page website made with Streamlit, in black and white, and it also
+works on a phone screen.
+
+| Page | What is on it |
+|---|---|
+| **Home** | what the app does, and the project's numbers (read from its data and result files) |
+| **About** | the problem, how it works, manuals covered, results, limitations, future work |
+| **Login** | sign in, sign up, or continue as a guest |
+| **Dashboard** | ask a question or add a photo; safety checks, repair steps and sources as cards; recent searches |
+
+**Accounts.** Passwords are stored only as bcrypt hashes in `config.yaml`, and the key that
+signs the "stay logged in" cookie is in `.streamlit/secrets.toml`. Both are in `.gitignore`
+and are created on your computer by the first sign up. After 5 wrong passwords a username
+is locked for 5 minutes. Guests get the same answers; they lose their visit on a page refresh.
+
 ## How it works
 
 ```mermaid
@@ -61,8 +78,9 @@ flowchart LR
      `deceleration`), and a lower rank for long parameter lists.
 3. **Answer** ([answer.py](answer.py)). The LLM gets the top 5 sections and the manual's
    general safety sections. It must answer in a fixed JSON format, using only quotes.
-4. **App** ([app.py](app.py)). Streamlit page with a drive picker, example questions, photo
-   input and expandable sources. Without an API key it still works in search-only mode.
+4. **App** ([app.py](app.py), [views/](views)). The website above. The Dashboard has a drive
+   picker, example questions, photo input and the source text behind every answer. Without an
+   API key it still works in search-only mode.
 5. **Photo** ([photo.py](photo.py)). Gemini reads the display text, fault code, drive model
    and labelled parts. It gives no advice. What it read is put in the question box, and the
    technician checks it before asking.
@@ -204,6 +222,12 @@ blurred and noisy, but drawings, not real photos):
 - **Gemini free tier:** Google may use what is sent (questions, manual text, photos) to improve
   its products, and there is a limit on requests per minute. Do not send confidential
   information. A paid key or `LLM_PROVIDER=claude` avoids this.
+- **The website is for your own computer or a trusted network.** Anyone who can open it can
+  sign up or use it as a guest, and so use your API key's request limit. The wrong-password
+  lock is kept in memory (a restart clears it), and someone who knows a username can lock it
+  for 5 minutes on purpose.
+- **Without an API key, a wrong drive brand is not caught:** "Siemens G120 fault 0004" shows
+  the ABB section for fault 0004.
 - **English only.**
 
 ## Run it yourself
@@ -231,6 +255,7 @@ You need Python 3.13 and Windows PowerShell (other systems work with the usual c
    ```powershell
    streamlit run app.py
    ```
+6. Click **Start diagnosing**, then **Sign up** to make an account, or **Continue as guest**.
 
 The first search downloads a small embedding model and builds the search index once.
 
@@ -245,6 +270,7 @@ Other commands:
 | `python check_questions.py 22` | show the expected answer of test question 22, to check it in the PDF |
 | `python evaluate.py` | score the four search methods |
 | `python evaluate_answers.py` | score the full answers (calls the LLM about 60 times) |
+| `python add_user.py` | add a login account in the terminal (`--remove NAME` deletes one) |
 
 Tests (no API key needed, they use fake search results and a fake LLM):
 
@@ -253,6 +279,7 @@ python test_ingest.py
 python test_search.py
 python test_answer.py
 python test_photo.py
+python test_login.py
 ```
 
 ## Project files
@@ -265,7 +292,12 @@ python test_photo.py
 | `glossary.json` | shop-floor words and the words the manuals use |
 | `answer.py` | sections + LLM + word-for-word check = answer |
 | `photo.py` | read a fault code, drive model and parts from a photo |
-| `app.py` | Streamlit app |
+| `app.py` | starts the website and lists its pages |
+| `views/` | one file per page: home, about, login, dashboard |
+| `utils/` | shared helpers: style, page numbers, accounts, login, wrong-password lock |
+| `assets/` | the style sheet and the drive picture |
+| `add_user.py`, `config.example.yaml` | login accounts |
+| `profile.json` | name and links shown on the About page |
 | `eval_questions.json` | 50 test questions with the right manual page |
 | `eval_negative.json` | 11 questions the manuals cannot answer |
 | `evaluate.py`, `evaluate_answers.py` | scoring scripts, results in `results/` |

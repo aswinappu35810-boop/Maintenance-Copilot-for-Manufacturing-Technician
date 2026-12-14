@@ -91,7 +91,10 @@ with middle:
                    fields={"Form name": "", "Username": "Username", "Password": "Password",
                            "Login": "Sign in"})
         status = st.session_state.get("authentication_status")
-        if status is False:
+        locked = st.session_state.pop("locked_minutes", None)
+        if locked:
+            st.error(f"Too many wrong passwords for this username. Try again in {locked} minute(s).")
+        elif status is False:
             st.error("Wrong username or password.")
         elif status:
             st.session_state["logged_out"] = False
